@@ -1,0 +1,5 @@
+replicas: 2
+image:
+  repository: ghcr.io/gofuego/acme-notifier
+  tag: "1.4.0"
+namespace: production

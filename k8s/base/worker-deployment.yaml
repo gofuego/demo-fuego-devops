@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: { app: worker }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: worker }
+  template:
+    metadata:
+      labels: { app: worker }
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/gofuego/acme-worker:1.14.2
+          envFrom:
+            - configMapRef: { name: acme-config }
+          env:
+            - name: DATABASE_URL
+              value: postgres://acme@postgres:5432/parcels
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
